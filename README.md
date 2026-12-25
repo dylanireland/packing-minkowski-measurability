@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07621](https://hexagonmath.org/2612.07621).
 
 Take a set of points on a line. How many of its points can one choose if any two of them have to be at least e apart?
 And how long does the set become if every point is thickened by r to both sides? For many sets both numbers follow a
