@@ -1,0 +1,1000 @@
+% Packing constants and Minkowski measurability on the line. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Packing constants and Minkowski measurability on the line}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Packing constants and Minkowski measurability]{Packing constants and Minkowski measurability on the line}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{28A80, 28A75, 40E05, 52C17}
+\keywords{packing constant, Minkowski measurability, Minkowski content, Cantor set, fractal string, Tauberian theorem}
+
+\begin{document}
+
+\begin{abstract}
+For a compact set $A$ on the line let $N(A,\varepsilon)$ be the largest number of points of $A$ with mutual distances
+at least $\varepsilon$. If $A$ has Minkowski dimension $d$ and $N(A,\varepsilon)\varepsilon^d$ has a positive and finite
+limit for $\varepsilon\to0$, this limit is called the packing constant of $A$. Anderson and Damelin conjectured that it
+exists if and only if $A$ is Minkowski measurable. We show that both implications are false for every $d\in(0,1)$. For
+$d=1/3$ there are two simple examples, Cantor sets that are built with the same binary tree. If the intervals of the
+construction have the lengths $1/j^3$, $j=1,2,3,\dots$, then $N(A,\varepsilon)=1+\lfloor\varepsilon^{-1/3}\rfloor$ for all
+$\varepsilon\le1$, but $A$ is not Minkowski measurable. If the gaps have the lengths $1/j^3$, then $A$ is Minkowski
+measurable, but $N(A,\varepsilon)\varepsilon^{1/3}$ oscillates between $\zeta(3)^{1/3}$ and $2(\zeta(3)-1)^{1/3}$. For sets
+whose gaps are ordered by length one implication was known. The other one holds for all $d\le1/10$ and for all $d$ outside
+a countable set, given by the zeros of $\sum_{n\ge1}n^{z-1}/(n+1)$, but not for all $d$. We also prove a second
+conjecture of the two authors: the largest number of sets with sum at least $\varepsilon$ into which the lengths of the gaps
+can be divided is asymptotic to a multiple of $\varepsilon^{-d}$ if and only if the gaps are those of a Minkowski measurable
+set.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Packing functions and neighborhoods}
+
+Let $A$ be an infinite compact subset of the line $\RR$. For $0<\eps\le\max A-\min A$ let $N(A,\eps)$ be the largest
+number of points of $A$ with mutual distances at least $\eps$. This is the \emph{packing function} of $A$. If for some
+$d>0$ the product $N(A,\eps)\,\eps^d$ has a positive and finite limit for $\eps\to0$, this limit is called the
+\emph{packing constant} of $A$.
+
+For $r>0$ let $B_r(A)$ be the set of all real numbers at
+distance at most $r$ from $A$, and let $m$ be the Lebesgue measure. The lower and the upper \emph{Minkowski content} of
+$A$ in dimension $d$ are the lower and the upper limit of $r^{d-1}m(B_r(A))$ for $r\to0$. As in \cite{AD}, we say that
+$A$ has \emph{Minkowski dimension} $d$ if both contents are positive and finite, and that $A$ is \emph{Minkowski
+measurable} if, in addition, they are equal.
+
+\begin{conjecture}[Anderson and Damelin {\cite[Conjecture 49]{AD}}]\label{conj:main}
+Let $d\in(0,1]$, and let $A\subset\RR$ be an infinite compact set of Minkowski dimension $d$. Then the following are
+equivalent:
+\begin{enumerate}
+\item $A$ is Minkowski measurable.
+\item $A$ has a packing constant, that is, $N(A,\eps)\,\eps^d$ has a positive and finite limit for $\eps\to0$.
+\end{enumerate}
+\end{conjecture}
+
+For $d=1$ both statements are true for every set of Minkowski dimension $1$, that is, for every compact set with
+$m(A)>0$. The Minkowski content of such a set is $m(A)$, and $N(A,\eps)\,\eps\to m(A)$ by a theorem of Borodachov, Hardin
+and Saff, see \cite[Theorem 15]{AD}. From now on let $0<d<1$.
+
+\subsection{What was known}
+
+A compact set $A$ of Minkowski dimension $d<1$ has measure $0$. The bounded components of $\RR\setminus A$ are called the
+\emph{gaps} of $A$. There are infinitely many, and we write $l_1\ge l_2\ge l_3\ge\cdots$ for their lengths. Lapidus and
+Pomerance \cite{LP} proved that $A$ is Minkowski measurable if and only if the numbers $l_jj^{1/d}$ converge to a positive
+number. Other proofs are due to Falconer \cite{Fa} and to Rataj and Winter \cite{RW}. So statement (1) does not depend on the
+order of the gaps on the line. The packing function does.
+
+A compact set of measure $0$ is called \emph{monotone} if the lengths of its gaps do not increase from left to right.
+Anderson and Damelin \cite[Theorem 3]{AD} proved that every monotone set with $l_jj^{1/d}\to L>0$ satisfies
+\begin{equation}\label{eq:Ad}
+  N(A,\eps)\,\eps^d\to A_dL^d,\qquad
+  A_d=\sum_{k=1}^\infty\frac{k^d-(k-1)^d}k=\sum_{k=1}^\infty\frac{k^{d-1}}{k+1}.
+\end{equation}
+So (1) implies (2) for monotone sets. Whether (2) implies (1) for them was left open. For self-similar subsets of the line whose
+parts are disjoint, the two statements are equivalent. This follows from work of Lalley \cite{La}, Gatzouras \cite{Ga},
+Anderson and Reznikov \cite{AR}, and Kombrink and Winter \cite{KW}, see \cite[Section 1.3]{AD}.
+
+Statement (2) has an older name. A set $A$ with the box-counting dimension $d$ is called \emph{box-counting measurable} if
+$N_B(A,x)\,x^{-d}$ has a positive and finite limit for $x\to\infty$, where $N_B(A,x)$ is the largest number of disjoint
+closed balls with centers in $A$ and radius $1/x$ \cite[Definition 2.7]{DGMRK}. This is the largest number of points of $A$ with
+mutual distances greater than $2/x$, so the two notions are the same. The function $N_B$ was used in this way by Lapidus, Rock
+and \v{Z}ubrini\'c \cite{LRZ}. Dettmers, Giza, Morales, Rock and Knox \cite{DGMRK} treat box-counting measurability as an analogue
+of Minkowski measurability and show both for nonlattice self-similar sets. They do not ask whether the two are equivalent in
+general. In these words, Theorem~\ref{thm:all} below says that for $0<d<1$ neither of them implies the other.
+
+\subsection{Results}
+
+Conjecture~\ref{conj:main} is false for all $d<1$, in both directions. The simplest examples have dimension $1/3$.
+
+\begin{theorem}\label{thm:third}
+There are compact sets $A,A'\subset\RR$ of Minkowski dimension $1/3$ with the following properties.
+\begin{enumerate}
+\item[(a)] $N(A,\eps)=1+\lfloor\eps^{-1/3}\rfloor$ for all $0<\eps\le1$. So $A$ has the packing constant $1$. But $A$ is
+not Minkowski measurable.
+\item[(b)] The gaps of $A'$ have the lengths $1,\frac18,\frac1{27},\dots,\frac1{j^3},\dots$, so $A'$ is Minkowski
+measurable. But $A'$ has no packing constant. The lower and the upper limit of $N(A',\eps)\,\eps^{1/3}$ for $\eps\to0$ are
+$\zeta(3)^{1/3}=1.0632\dots$ and $2\,(\zeta(3)-1)^{1/3}=1.1736\dots$.
+\end{enumerate}
+\end{theorem}
+
+Cantor sets like $A'$ are known as $p$-Cantor sets, here with $p=3$. Cabrelli, Molter, Paulauskas and Shonkwiler \cite{CMPS} removed
+gaps of the lengths $1/j^p$ level by level along the binary tree, in each level from left to right, and found the Hausdorff
+dimension $1/p$ and bounds for the Hausdorff measure. Our set $A'$ has another order of the gaps within the levels.
+
+\begin{theorem}\label{thm:all}
+For every $d\in(0,1)$ there are compact sets $E,E'\subset\RR$ of Minkowski dimension $d$ such that $E$ is Minkowski
+measurable and has no packing constant, and $E'$ has a packing constant and is not Minkowski measurable.
+\end{theorem}
+
+\begin{theorem}\label{thm:monotone}
+For complex $z$ with $\re z<1$ let $f(z)=\sum_{n\ge1}n^{z-1}/(n+1)$, and let $D$ be the set of all numbers $d\in(0,1)$ such
+that $f$ has a zero with real part $d$.
+\begin{enumerate}
+\item[(a)] If $d\in(0,1)$ is not in $D$, then a monotone set of Minkowski dimension $d$ has a packing constant if and
+only if it is Minkowski measurable.
+\item[(b)] If $d\in D$, then there is a monotone set of Minkowski dimension $d$ that has a packing constant and is not
+Minkowski measurable.
+\item[(c)] The set $D$ is countable and not empty, and it contains no number $d\le\frac1{10}$.
+\end{enumerate}
+\end{theorem}
+
+This is an analogue of a theorem of Lapidus and Maier \cite{LM} on the spectrum of fractal strings, in which the zeta
+function takes the place of $f$, see Remark~\ref{rem:LM}.
+
+Anderson and Damelin also consider the following problem, in which there is no geometry left. Let $\Lambda$ be a sequence
+$l_1\ge l_2\ge\cdots$ of positive numbers with a finite sum. For $\eps>0$ let $N(\Lambda,\eps)$ be the largest number $N$
+such that the indices $1,2,3,\dots$ can be divided into $N$ disjoint sets with $\sum l_j\ge\eps$ over each of them.
+
+\begin{conjecture}[Anderson and Damelin {\cite[Conjecture 50]{AD}}]\label{conj:partition}
+Let $d\in(0,1)$, and suppose that the numbers $l_jj^{1/d}$ stay between two positive constants. Then the following are
+equivalent:
+\begin{enumerate}
+\item $l_jj^{1/d}$ converges to a positive number.
+\item $N(\Lambda,\eps)\,\eps^d$ converges to a positive number for $\eps\to0$.
+\end{enumerate}
+\end{conjecture}
+
+If $l_jj^{1/d}\to L>0$, then the lower and the upper limit of $N(\Lambda,\eps)\,\eps^d$ lie between $A_dL^d$ and
+$L^d/(1-d)$ by \cite[Proposition 30]{AD}. The authors suspected that the lower bound is not the best possible one. We
+show that the upper bound is the true value, and that the conjecture is true.
+
+\begin{theorem}\label{thm:partition}
+Let $0<d<1$, and let $\Lambda$ be any sequence $l_1\ge l_2\ge\cdots$ of positive numbers with a finite sum. Then $l_jj^{1/d}$
+converges to a positive number $L$ if and only if $N(\Lambda,\eps)\,\eps^d$ converges to a positive number $c$ for $\eps\to0$. In
+this case $c=L^d/(1-d)$. So Conjecture~\textup{\ref{conj:partition}} is true, and its hypothesis on the numbers $l_jj^{1/d}$ is not
+needed.
+\end{theorem}
+
+So the conjecture on sets is false, and the one on lengths is true, see Remark~\ref{rem:order}.
+
+\subsection{The idea of the two Cantor sets}
+
+A Cantor set arises if we remove an open interval from the middle of an interval, do the same with the two intervals
+that are left, and so on. If every removed interval is at least as long as each of the two intervals beside it, then the
+packing function only counts intervals: $N(A,\eps)$ is $1$ plus the number of intervals of length at least $\eps$ that
+occur in the construction (Lemma~\ref{lem:tree}). The Minkowski contents depend only on the lengths of the removed
+intervals, the gaps. So we number the intervals in a suitable way and use the numbers $1/j^3$ twice: as lengths of the
+intervals for the set $A$ of Theorem~\ref{thm:third}, and as lengths of the gaps for $A'$. In both cases the other one of the
+two sequences turns out to be irregular. See Figure~\ref{fig:sets}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=12.2cm,y=1cm]
+\fill[black!55] (0,0) rectangle (1,0.16);
+\fill[black!55] (0,-0.65) rectangle (0.125,-0.49);
+\fill[black!55] (0.962963,-0.65) rectangle (1,-0.49);
+\fill[black!55] (0,-1.3) rectangle (0.015625,-1.14);
+\fill[black!55] (0.12037,-1.3) rectangle (0.125,-1.14);
+\fill[black!55] (0.962963,-1.3) rectangle (0.970963,-1.14);
+\fill[black!55] (0.997085,-1.3) rectangle (1,-1.14);
+\node[above] at (0.5,0.16) {\small $I_1$, length $1$};
+\node[right] at (0.13,-0.57) {\small $I_2$, length $\frac18$};
+\node[left] at (0.957,-0.57) {\small $I_3$, length $\frac1{27}$};
+\node[below] at (0.006,-1.3) {\small $I_4$};
+\node[below] at (0.122,-1.3) {\small $I_6$};
+\node[below] at (0.962,-1.3) {\small $I_5$};
+\node[below] at (1.002,-1.3) {\small $I_7$};
+\begin{scope}[yshift=-2.7cm]
+\fill[black!55] (0,0) rectangle (1.202057,0.16);
+\fill[black!55] (0,-0.65) rectangle (0.150257,-0.49);
+\fill[black!55] (1.150257,-0.65) rectangle (1.202057,-0.49);
+\fill[black!55] (0,-1.3) rectangle (0.018782,-1.14);
+\fill[black!55] (0.143782,-1.3) rectangle (0.150257,-1.14);
+\fill[black!55] (1.150257,-1.3) rectangle (1.16063,-1.14);
+\fill[black!55] (1.197667,-1.3) rectangle (1.202057,-1.14);
+\node[above] at (0.601,0.16) {\small $I_1$, length $\zeta(3)$};
+\node at (0.65,-0.57) {\small gap of length $1$};
+\node[below] at (0.0812,-0.94) {\small gap $\frac18$};
+\node[below] at (1.1791,-1.3) {\small gap $\frac1{27}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The first three generations of intervals, drawn to scale. Above: the set $A$ of Theorem~\ref{thm:third}, where the
+intervals have the lengths $1/j^3$. Below: the set $A'$, where the gaps have the lengths $1/j^3$.}\label{fig:sets}
+\end{figure}
+
+The proofs do not use a computer. Section~\ref{sec:programs} describes two programs that check finite parts of the statements,
+and Section~\ref{sec:questions} contains some questions.
+
+\section{Gaps and Minkowski contents}\label{sec:gaps}
+
+Let $A$ be an infinite compact set of measure $0$. It has infinitely many gaps, and the sum of their lengths
+$l_1\ge l_2\ge\cdots$ is $\max A-\min A$. For $x>0$ let $J(x)$ be the number of gaps of length at least $x$. This number
+is finite, and $J(x)\to\infty$ for $x\to0$.
+
+\begin{proposition}[Lapidus and Pomerance \cite{LP}]\label{prop:gaps}
+Let $0<d<1$, and let $A$ be as above.
+\begin{enumerate}
+\item[(a)] $A$ has Minkowski dimension $d$ if and only if $J(x)x^d$ stays between two positive constants for all small
+$x$, and also if and only if $l_jj^{1/d}$ stays between two positive constants for all $j$.
+\item[(b)] $A$ is Minkowski measurable of dimension $d$ if and only if $J(x)x^d$ converges to a positive number for
+$x\to0$, and also if and only if $l_jj^{1/d}$ converges to a positive number $L$. Then $J(x)x^d\to L^d$, and the Minkowski
+content of $A$ is $2^{1-d}L^d/(1-d)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Up to a set of measure $0$, the set $B_r(A)$ consists of two intervals of length $r$ outside of $[\min A,\max A]$ and, for
+every $j$, of a part of length $\min(l_j,2r)$ of the $j$th gap. With
+\begin{equation}\label{eq:U}
+  U(y)=\sum_j\min(l_j,y)=\int_0^yJ(x)\,dx
+\end{equation}
+we get $r^{d-1}m(B_r(A))=2r^d+2^{1-d}(2r)^{d-1}U(2r)$, and $2r^d\to0$. So $A$ has Minkowski dimension $d$ if and only if
+$y^{d-1}U(y)$ stays between two positive constants for small $y$, and it is Minkowski measurable if and only if $y^{d-1}U(y)$
+converges to a positive number for $y\to0$.
+
+If $a\le J(x)x^d\le b$ for small $x$, then $a/(1-d)\le y^{d-1}U(y)\le b/(1-d)$ for small $y$, and if $J(x)x^d\to c$, then
+$y^{d-1}U(y)\to c/(1-d)$. For the converse we use that $J$ does not increase. So for $y>0$ and $\lambda>1$ the difference
+$U(\lambda y)-U(y)$ lies between $(\lambda-1)\,y\,J(\lambda y)$ and $(\lambda-1)\,y\,J(y)$. If $0<a\le y^{d-1}U(y)\le b$ for small
+$y$, then $J(y)y^d\le y^{d-1}U(y)\le b$ and $J(y)y^d\ge(a\lambda^{1-d}-b)/(\lambda-1)$, which is positive for large $\lambda$. Now let
+$y^{d-1}U(y)\to c/(1-d)$. Then the lower and the upper limit of $J(y)y^d$ lie between $q(\lambda)$ and $\lambda^dq(\lambda)$, where
+$q(\lambda)=\frac c{1-d}\cdot\frac{\lambda^{1-d}-1}{\lambda-1}$. For $\lambda\to1$ both bounds tend to $c$. So $J(y)y^d\to c$.
+
+Finally, $J(x)<j\le J(l_j)$ for $x>l_j$, and $l_{J(x)+1}<x\le l_{J(x)}$ for $x\le l_1$. So $J(x)x^d$ stays between two positive
+constants for small $x$ if and only if $jl_j^d=(l_jj^{1/d})^d$ does so for all $j$, and it converges to $c=L^d$ if and only if
+$l_jj^{1/d}\to L$. Then the Minkowski content is $2^{1-d}c/(1-d)$.
+\end{proof}
+
+\section{Two Cantor sets of dimension $1/3$}\label{sec:third}
+
+\subsection{The packing function of certain Cantor sets}
+
+Take an infinite binary tree. It has a first node, every node has a left child and a right child, and every node is
+reached from the first one in finitely many steps. The nodes that are reached in $k$ steps form generation $k$. Let every
+node $j$ have a length $c_j>0$ such that
+\begin{equation}\label{eq:G}
+  g_j:=c_j-c_a-c_b\;\ge\;\max(c_a,c_b)\qquad\text{if $a$ and $b$ are the children of $j$.}
+\end{equation}
+Now we construct a closed interval $I_j$ of length $c_j$ for every node $j$. The first interval begins at $0$. If $I_j$ is
+constructed, and $a$ is the left child and $b$ the right child of $j$, let $I_a$ and $I_b$ be the intervals of lengths $c_a$
+and $c_b$ at the left end and at the right end of $I_j$. So these two are what is left of $I_j$ when an open interval of
+length $g_j$ is removed. Let $A$ be the set of all points that lie in an interval of every generation.
+
+\begin{lemma}\label{lem:tree}
+The set $A$ is compact and has measure $0$. Its gaps are the removed open intervals, so they have the lengths $g_j$. If
+$\eps>0$ is at most the length of the first interval, then
+\[
+  N(A,\eps)=1+\#\{j:c_j\ge\eps\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a$ and $b$ be the children of $j$. By \eqref{eq:G} we have $c_a+c_b\le2g_j$, and hence $c_a+c_b\le\frac23c_j$. So the
+total length of the intervals of generation $k$ tends to $0$ for $k\to\infty$, and $A$, the intersection of the unions of
+these intervals, is compact and has measure $0$. The two ends of $I_j$ are also ends of $I_a$ and $I_b$. So they lie in
+intervals of all generations and belong to $A$. A point of the first interval that is not in $A$ lies in a removed
+interval. So the removed intervals are the gaps of $A$.
+
+By \eqref{eq:G} we also have $c_a,c_b<\frac12c_j$. So the lengths decrease along every path in the tree, and the set $S$ of all
+nodes $j$ with $c_j\ge\eps$ is finite. It contains the first node and, with every other node, its parent. Let $S'$ be the set
+of all nodes outside of $S$ whose parent is in $S$. The $2|S|$ children of the nodes in $S$ are the nodes in $S'$ and the nodes
+in $S$ except the first one. Hence $|S'|=|S|+1$.
+
+Every infinite path from the first node contains exactly one node of $S'$. So the intervals $I_b$ with $b\in S'$ cover $A$.
+They are shorter than $\eps$, so points with distances at least $\eps$ lie in different ones, and $N(A,\eps)\le|S'|$.
+
+For $b\in S'$ let $x_b$ be the end of $I_b$ that is also an end of the interval of its parent. We claim that any two of these
+points have distance at least $\eps$. Let $j$ be the last common ancestor of two different nodes $b,b'\in S'$. All ancestors
+of $b$ and $b'$ are in $S$. So none of the two is an ancestor of the other one, and $j\in S$. If both are children of $j$, then
+$x_b$ and $x_{b'}$ are the two ends of $I_j$, and their distance is $c_j\ge\eps$. Otherwise one of them is not a child of $j$, but
+lies below a child $i$ of $j$, and then $i\in S$. The points $x_b$ and $x_{b'}$ lie on different sides of the interval that was
+removed from $I_j$, so their distance is at least $g_j\ge c_i\ge\eps$. This proves the claim, and $N(A,\eps)\ge|S'|$.
+\end{proof}
+
+\subsection{The numbering}
+
+For both sets we use the same tree. Its nodes are the numbers $1,2,3,\dots$, the first node is $1$, and for
+$2^k\le j<2^{k+1}$
+\begin{equation}\label{eq:children}
+  \text{the left child of $j$ is $j+2^k$, and the right child of $j$ is $j+2^{k+1}$.}
+\end{equation}
+In the binary system the children of $j$ are obtained by writing a new digit, $0$ or $1$, directly after the first digit.
+For example, $5=101_2$ has the children $9=1001_2$ and $13=1101_2$. So every number $j\ge2$ is a child of exactly one node,
+and generation $k$ consists of the numbers from $2^k$ to $2^{k+1}-1$. We often write $j=2^k(1+t)$ with $0\le t<1$. Then the
+children of $j$ are $2^k(2+t)$ and $2^k(3+t)$.
+
+\subsection{A packing constant without measurability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:third}(a)]
+Let $c_j=1/j^3$. For $j=2^k(1+t)$ with the children $a=2^k(2+t)$ and $b=2^k(3+t)$ we have $c_a>c_b$ and
+\[
+  \frac{2c_a+c_b}{c_j}=2\Bigl(\frac{1+t}{2+t}\Bigr)^3+\Bigl(\frac{1+t}{3+t}\Bigr)^3
+  <2\Bigl(\frac23\Bigr)^3+\Bigl(\frac12\Bigr)^3=0.717\dots<1,
+\]
+because the two fractions increase with $t$. So \eqref{eq:G} holds. Let $A$ be the set of Lemma~\ref{lem:tree}. For $0<\eps\le1$ we get
+$N(A,\eps)=1+\#\{j:1/j^3\ge\eps\}=1+\lfloor\eps^{-1/3}\rfloor$, and hence the packing constant $1$.
+
+The gaps of $A$ have the lengths $g_j=8^{-k}G(t)$ with $G(t)=(1+t)^{-3}-(2+t)^{-3}-(3+t)^{-3}$. The function $G$ decreases on $[0,1]$,
+since
+$-\frac13(1+t)^4G'(t)=1-(\frac{1+t}{2+t})^4-(\frac{1+t}{3+t})^4\ge1-(\frac23)^4-(\frac12)^4>0$. Its values at the ends are
+$G(0)=\frac{181}{216}$ and $G(1)=\frac{125}{1728}$. Consider a node $j=2^k(1+t)$ with
+\begin{equation}\label{eq:window}
+  \tfrac18G(0)<G(t)\le8G(1),\qquad\text{where}\quad\tfrac18G(0)=0.1047\dots,\quad8G(1)=0.5787\dots.
+\end{equation}
+Then the gaps that belong to earlier generations are at least $8^{-(k-1)}G(1)\ge g_j$, and those that belong to later
+generations are at most $8^{-(k+1)}G(0)<g_j$. In generation $k$ exactly the gaps of the nodes $2^k,2^k+1,\dots,j$ are at least
+$g_j$. So exactly $j$ gaps have a length of at least $g_j$. This means that $g_j$ is the $j$th term $l_j$ of the ordered
+sequence of the lengths, and
+\begin{equation}\label{eq:lj}
+  l_jj^3=g_jj^3=(1+t)^3G(t)=1-\Bigl(\frac{1+t}{2+t}\Bigr)^3-\Bigl(\frac{1+t}{3+t}\Bigr)^3 .
+\end{equation}
+Condition \eqref{eq:window} holds for $t=\frac14$ and for $t=\frac34$, because $G(\frac14)=0.3950\dots$ and
+$G(\frac34)=0.1195\dots$. The nodes with $t=\frac14$ are the numbers $5\cdot2^m$, and those with $t=\frac34$ are the numbers
+$7\cdot2^m$, where $m=0,1,2,\dots$. So
+\begin{align*}
+  l_jj^3&=1-\Bigl(\frac59\Bigr)^3-\Bigl(\frac5{13}\Bigr)^3=0.7716\dots&&\text{for all $j=5\cdot2^m$,}\\
+  l_jj^3&=1-\Bigl(\frac7{11}\Bigr)^3-\Bigl(\frac7{15}\Bigr)^3=0.6406\dots&&\text{for all $j=7\cdot2^m$.}
+\end{align*}
+Hence $l_jj^3$ does not converge. The last two expressions in \eqref{eq:lj} are equal to $g_j/c_j$ for every node $j$, and they lie
+between $1-(\frac23)^3-(\frac12)^3>\frac12$ and $1$. So $\frac1{2j^3}\le g_j\le\frac1{j^3}$ for all $j$, and therefore
+$\frac12\le l_jj^3\le1$ for all $j$. By Proposition~\ref{prop:gaps} the set $A$ has Minkowski dimension $1/3$ and is not
+Minkowski measurable.
+\end{proof}
+
+\subsection{Measurability without a packing constant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:third}(b)]
+Now we want the gaps to have the lengths $g_j=1/j^3$. Then $c_j$ has to be the sum of $1/n^3$ over all nodes $n$ of the
+part of the tree that begins at $j$. If $j=2^k+i$ with $0\le i<2^k$, these nodes are the numbers $q2^k+i$ with
+$q=1,2,3,\dots$. Indeed, $q=1$ gives $j$. If $2^p\le q<2^{p+1}$, then $2^{k+p}\le q2^k+i<2^{k+p+1}$, so by \eqref{eq:children}
+the children of $q2^k+i$ are $(q+2^p)2^k+i$ and $(q+2^{p+1})2^k+i$, and $q+2^p$ and $q+2^{p+1}$ are the children of $q$. So we
+define
+\begin{equation}\label{eq:hurwitz}
+  c_j=\sum_{q=1}^\infty\frac1{(q2^k+i)^3}=8^{-k}\sum_{q=1}^\infty\frac1{(q+t)^3}\qquad\text{for $j=2^k+i=2^k(1+t)$.}
+\end{equation}
+Then $c_j=\frac1{j^3}+c_a+c_b$ for the children $a$ and $b$ of $j$, and this means that $g_j=1/j^3$. The left child
+$a=2^{k+1}+i$ has the longer interval, and
+\[
+  j^3c_a=\sum_{q=1}^\infty\Bigl(\frac{1+t}{2q+t}\Bigr)^3\le\sum_{q=1}^\infty\Bigl(\frac2{2q+1}\Bigr)^3=7\zeta(3)-8=0.414\dots<1,
+\]
+again because the fractions increase with $t$. So \eqref{eq:G} holds. Let $A'$ be the set of Lemma~\ref{lem:tree}. Its gaps
+have the lengths $1,\frac18,\frac1{27},\dots$, so $l_jj^3=1$ for all $j$. By Proposition~\ref{prop:gaps} it is Minkowski
+measurable of dimension $1/3$.
+
+For $0\le t\le1$ let $h(t)=\sum_{q\ge1}(\frac{1+t}{q+t})^3$. The terms with $q\ge2$ increase with $t$. So $h$ increases from
+$h(0)=\zeta(3)$ to $h(1)=8(\zeta(3)-1)$, and \eqref{eq:hurwitz} says that $j^3c_j=h(t)$ for $j=2^k(1+t)$. The lengths decrease:
+$c_1>c_2>c_3>\cdots$. Within a generation this is clear from
+\eqref{eq:hurwitz}. If $j$ is the last node of generation $k$, then $j+1=2^{k+1}$ and
+\begin{equation}\label{eq:jump}
+  c_j>8^{-k}\sum_{q=1}^\infty\frac1{(q+1)^3}=8^{-(k+1)}h(1)>8^{-(k+1)}h(0)=c_{j+1}.
+\end{equation}
+So Lemma~\ref{lem:tree} gives $N(A',\eps)=1+j$ for $c_{j+1}<\eps\le c_j$. For these $\eps$ we have
+\[
+  h(0)\le(j+1)^3c_{j+1}<N(A',\eps)^3\,\eps\le(j+1)^3c_j\le\Bigl(1+\frac1j\Bigr)^3h(1).
+\]
+So the lower limit of $N(A',\eps)^3\,\eps$ is at least $h(0)$, and the upper limit is at most $h(1)$. In both cases we have
+equality. For $\eps=c_j$ with $j=2^k$ we get $N(A',\eps)^3\,\eps=(1+\frac1j)^3h(0)$. For $\eps=c_j$ with $j=2^{k+1}-1$ we have
+$t=1-2^{-k}$ and $N(A',\eps)^3\,\eps=(1+\frac1j)^3h(1-2^{-k})$, which tends to $h(1)$. The third roots of $h(0)$ and $h(1)$ are
+the two numbers in the theorem. They are different, so $A'$ has no packing constant.
+\end{proof}
+
+The oscillation can be seen in \eqref{eq:jump}. No interval has a length between $8^{-(k+1)}h(0)$ and $8^{-(k+1)}h(1)$. So
+$N(A',\eps)$ does not change in this range, while $\eps$ grows by a fixed factor. In decreasing order the same gaps have the packing
+constant $A_{1/3}=1.4158\dots$ by \eqref{eq:Ad}.
+
+\section{Every dimension}\label{sec:all}
+
+\subsection{Sets with a given sequence of gaps}
+
+Let $b_1,b_2,\dots$ be positive numbers with a finite sum. The points $0,\,b_1,\,b_1+b_2,\,\dots$ together with their limit
+form a compact set of measure $0$ whose gaps have the lengths $b_1,b_2,\dots$, in this order from left to right. We call it
+\emph{the set with the gaps} $b_1,b_2,\dots$. Every monotone set with infinitely many gaps has this form with
+$b_1\ge b_2\ge\cdots$, up to a translation.
+
+A \emph{run} is a finite or infinite set of consecutive gaps, and its length is the sum of the lengths of its gaps. If points
+$x_1<\dots<x_N$ of the set have distances at least $\eps$, then the gaps between $x_i$ and $x_{i+1}$ form a run of length at least
+$\eps$ for each $i<N$. Conversely, $n$ disjoint runs of length at least $\eps$ give $n+1$ points with distances at least $\eps$, the
+left ends of the runs and the right end of the last one. So $N(A,\eps)-1$ is the largest number of such runs.
+
+\begin{proposition}\label{prop:formula}
+Let $A$ be a monotone set of Minkowski dimension $d\in(0,1)$. Then
+\begin{equation}\label{eq:formula}
+  N(A,\eps)=\sum_{k=1}^\infty\frac{J(\eps/k)}{k(k+1)}+o(\eps^{-d})\qquad(\eps\to0).
+\end{equation}
+If $J(x)=(\theta(x)+o(1))\,x^{-d}$ with a function $\theta$ such that $\theta(cx)-\theta(x)\to0$ for $x\to0$ and every $c>0$, then
+$N(A,\eps)=(A_d\,\theta(\eps)+o(1))\,\eps^{-d}$.
+\end{proposition}
+
+For constant $\theta$ this is the theorem of Anderson and Damelin in \eqref{eq:Ad}. Their proof uses linear programming.
+
+\begin{proof}
+There is a constant $C$ with $J(x)\le Cx^{-d}$ for all $x>0$. By \eqref{eq:U} the total length of the gaps shorter than $x$ is
+\begin{equation}\label{eq:tail}
+  \sum_{l_j<x}l_j\le U(x)=\int_0^xJ(y)\,dy\le\frac C{1-d}\,x^{1-d}.
+\end{equation}
+For $k\ge1$ let class $k$ be the set of all gaps with $\eps/k\le l_j<\eps/(k-1)$, where $\eps/0=\infty$. It consists of
+$n_k=J(\eps/k)-J(\eps/(k-1))$ consecutive gaps, where $J(\infty)=0$. Fix $K\ge1$. Any $k$ consecutive gaps of class $k$ form a run
+of length at least $\eps$. So $N(A,\eps)\ge\sum_{k\le K}\lfloor n_k/k\rfloor\ge\sum_{k\le K}n_k/k-K$.
+
+On the other hand, take $N(A,\eps)-1$ disjoint runs of length at least $\eps$. A run that begins in class $k$ has at least $k$
+gaps, because its first $k-1$ gaps have a total length less than $\eps$. Of the runs that begin in class $k$, all except the
+last one consist of gaps of class $k$. So there are at most $n_k/k+1$ of them. The runs that begin with a gap shorter than
+$\eps/K$ consist of such gaps. By \eqref{eq:tail} their number is at most $C_1K^{d-1}\eps^{-d}$ with $C_1=C/(1-d)$. Together we get
+\[
+  \Bigl|N(A,\eps)-\sum_{k=1}^K\frac{n_k}k\Bigr|\le K+1+C_1K^{d-1}\eps^{-d},\qquad
+  \sum_{k=1}^K\frac{n_k}k=\sum_{k=1}^{K-1}\frac{J(\eps/k)}{k(k+1)}+\frac{J(\eps/K)}K,
+\]
+where the second formula is a summation by parts. Its last term, and the sum of $J(\eps/k)/(k(k+1))$ over $k\ge K$, are at most
+$C_2K^{d-1}\eps^{-d}$ with a constant $C_2$ that depends only on $C$ and $d$. Now multiply by $\eps^d$, let first $\eps\to0$ and then
+$K\to\infty$. This proves \eqref{eq:formula}.
+
+For the second statement note that $\eps^dJ(\eps/k)=k^d(\theta(\eps/k)+o(1))=k^d\,\theta(\eps)+o(1)$ for every fixed $k$, that
+$\eps^dJ(\eps/k)\le Ck^d$ for all $k$, and that $\sum_kk^d/(k(k+1))=A_d$ converges.
+\end{proof}
+
+\subsection{A riffle}
+
+Let $a_j=j^{-1/d}$, and let $M$ be the set with the gaps $a_1,a_2,a_3,\dots$. This is the standard example of a monotone set
+that is Minkowski measurable. We rearrange some of its gaps like two packets of cards in a riffle.
+
+\begin{proposition}\label{prop:riffle}
+Let $T_1<T_2<\cdots$ be positive integers with $T_{n+1}>3T_n$ for all $n$ and $T_{n+1}/T_n\to\infty$. Let $E$ be the set with the
+gaps $a_1,a_2,a_3,\dots$ in this order, except that for every $n$ the gaps $a_j$ with $T_n<j\le3T_n$ stand in the order
+\[
+  a_{T_n+1},\ a_{2T_n+1},\ a_{T_n+2},\ a_{2T_n+2},\ \dots,\ a_{2T_n},\ a_{3T_n}.
+\]
+Then $E$ is Minkowski measurable of dimension $d$. But with $k=\lceil(3/2)^{1/d}\rceil$ we have
+\[
+  \liminf_{\eps\to0}N(E,\eps)\,\eps^d\le A_d-\frac1{2k}<A_d\le\limsup_{\eps\to0}N(E,\eps)\,\eps^d .
+\]
+\end{proposition}
+
+For $\eps=a_{2T_n}$ the gaps $a_j$ with $2T_n<j\le3T_n$ are a little shorter than $\eps$. In $M$ they form runs together, but in $E$
+they are isolated between gaps that are long enough without them, and so they are wasted.
+
+\begin{proof}
+The $j$th longest gap of $E$ has the length $j^{-1/d}$. So $E$ is Minkowski measurable by Proposition~\ref{prop:gaps}. By
+\eqref{eq:Ad} we have $N(M,\eps)\,\eps^d\to A_d$. For $T\ge1$ we have
+$\sum_{j>T}a_j\le\int_T^\infty x^{-1/d}\,dx=\frac d{1-d}T^{1-1/d}$. If $\eps=a_i$, then this sum is at most
+$\frac d{1-d}(\frac iT)^{1/d-1}i\eps$. So if $i/T\to0$, then only $o(i)$ disjoint runs of length at least $\eps$ can consist of gaps
+$a_j$ with $j>T$. We use this twice.
+
+Let $T=T_n$, $T'=T_{n+1}$ and $\eps=a_{2T}$, and take $N(E,\eps)-1$ disjoint runs of $E$ of length at least $\eps$. At most $2T$ of
+them contain a gap $a_j$ with $j\le2T$. The gaps $a_j$ with $j>2T$ are shorter than $\eps$, and for $2T<j<3T$ they stand between
+two gaps with an index of at most $2T$. So the other runs consist of gaps $a_j$ with $j\ge3T$. At most one of them contains
+$a_{3T}$, and at most $1+o(T)$ contain a gap $a_j$ with $j>T'$. The remaining ones, say $P$ runs, consist of gaps $a_j$ with
+$3T<j\le T'$ and are also runs of $M$. So $N(E,\eps)\le2T+P+o(T)$. In $M$ we have these $P$ runs, the $2T$ runs of
+one gap $a_j$ with $j\le2T$, and at least $T/k-1$ disjoint runs of $k$ consecutive gaps $a_j$ with $2T<j\le3T$, whose length is at
+least $ka_{3T}=k(2/3)^{1/d}\eps\ge\eps$. So $N(M,\eps)\ge2T+P+T/k-1\ge N(E,\eps)+T/k-o(T)$. Since $\eps^{-d}=2T$, the lower limit of
+$N(E,\eps)\,\eps^d$ is at most $A_d-1/(2k)$.
+
+Now let $i$ be the integer part of $(T_nT_{n+1})^{1/2}$ and $\eps=a_i$, and take $N(M,\eps)-1$ disjoint runs of $M$ of length at
+least $\eps$. At most $3T_n$ of them contain a gap $a_j$ with $j\le3T_n$, and at most $1+o(i)$ contain a gap $a_j$ with $j>T_{n+1}$.
+The other ones are also runs of $E$. So $N(E,\eps)\ge N(M,\eps)-o(i)$, and since $\eps^{-d}=i$, the upper limit of
+$N(E,\eps)\,\eps^d$ is at least $A_d$.
+\end{proof}
+
+\subsection{Alternating gaps}\label{sec:alternating}
+
+It remains to construct, for every $d\in(0,1)$, a set that has a packing constant and is not Minkowski measurable. We put
+two sets side by side and let their sizes vary slowly, so that the changes of the two packing functions cancel, but not the
+changes of the numbers of gaps.
+
+For $0<x<1/e$ let $\sigma(x)=\sin(\log\log(1/x))$. For $x\to0$ this function oscillates between $-1$ and $1$, but so slowly
+that
+\begin{equation}\label{eq:sigma}
+  x\,\sigma'(x)\to0\qquad\text{and}\qquad\sigma(cx)-\sigma(x)\to0\quad\text{for every $c>0$.}
+\end{equation}
+Let $|\rho|\le\frac12$ and $\theta(x)=1+\rho\,\sigma(x)$. By \eqref{eq:sigma} the function $F(x)=\theta(x)\,x^{-d}$ has a negative
+derivative on some interval $(0,x_0]$. Let $b_1>b_2>b_3>\cdots$ be the numbers $x$ in this interval for which $F(x)$ is an
+integer. Then
+\begin{equation}\label{eq:count}
+  \#\{i:b_i\ge x\}=F(x)+O(1)=(\theta(x)+o(1))\,x^{-d}\qquad(x\to0).
+\end{equation}
+Let $M_\rho$ be the set with the gaps $b_1,b_2,b_3,\dots$. By Proposition~\ref{prop:formula} it satisfies
+$N(M_\rho,\eps)=(A_d\,\theta(\eps)+o(1))\,\eps^{-d}$. For $0<\beta<1$ let $P_\rho$ be the set with the gaps
+$b_1,\,\beta b_1,\,b_2,\,\beta b_2,\,b_3,\,\beta b_3,\dots$.
+
+\begin{lemma}\label{lem:kappa}
+We have $N(P_\rho,\eps)=(\kappa\,\theta(\eps)+o(1))\,\eps^{-d}$ for $\eps\to0$, where with $s=1+\beta$
+\begin{equation}\label{eq:kappa}
+  \kappa=\sum_{m=0}^\infty\Bigl(\frac{2\,((ms+\beta)^d-(ms)^d)}{2m+1}+\frac{((m+1)s)^d-(ms+\beta)^d}{m+1}\Bigr).
+\end{equation}
+If $\beta$ is small enough, then $\kappa<(1+\beta^d)A_d$.
+\end{lemma}
+
+\begin{proof}
+We call the gaps $b_i$ long and the gaps $\beta b_i$ short. For $m\ge0$ let $V_m$ be the set of all $i$ with
+$ms<\eps/b_i\le ms+\beta$, and let $W_m$ be the set of all $i$ with $ms+\beta<\eps/b_i\le(m+1)s$. By \eqref{eq:count} and
+\eqref{eq:sigma} the numbers of their elements, divided by $\theta(\eps)\,\eps^{-d}$, tend to $(ms+\beta)^d-(ms)^d$ and to
+$((m+1)s)^d-(ms+\beta)^d$.
+
+Among $2m+1$ consecutive gaps with indices in $V_m$ there are $m$ or $m+1$ long ones. So they form a run of length at least
+$(m+(m+1)\beta)\,\eps/(ms+\beta)=\eps$. Any $2m+2$ consecutive gaps with indices in $W_m$ form a run of length at least
+$(m+1)s\,\eps/((m+1)s)=\eps$. Conversely, let $i$ be the index of the first gap of a run of length at least $\eps$. Long and short
+gaps alternate in the run, and they have at most the lengths $b_i$ and $\beta b_i$. If $i\in V_m$, then the run has at least $2m+1$
+gaps, because $2m$ gaps have at most the length $msb_i<\eps$. If $i\in W_m$, then it has at least $m+1$ long gaps, because $m$ long
+and $m+1$ short gaps have at most the length $(ms+\beta)b_i<\eps$. So as in the proof of Proposition~\ref{prop:formula} we get
+\[
+  N(P_\rho,\eps)=\sum_{m<K}\Bigl(\frac{2|V_m|}{2m+1}+\frac{|W_m|}{m+1}\Bigr)+O(K)+O(K^{d-1})\,\eps^{-d}
+\]
+for every $K\ge1$, where the constants in $O$ do not depend on $K$ and $\eps$. If we divide by $\theta(\eps)\,\eps^{-d}$ and let first
+$\eps\to0$ and then $K\to\infty$, we get the first claim.
+
+For the second claim we use $\frac2{2m+1}-\frac1{m+1}=\frac1{(2m+1)(m+1)}$ and \eqref{eq:Ad}. This gives
+\[
+  \kappa=s^dA_d+\beta^d+\sum_{m=1}^\infty\frac{(ms+\beta)^d-(ms)^d}{(2m+1)(m+1)}\le(1+d\beta)A_d+\beta^d+\beta ,
+\]
+because $(1+\beta)^d\le1+d\beta$, $(ms+\beta)^d-(ms)^d\le d\beta(ms)^{d-1}\le\beta$ for $m\ge1$, and
+$\sum_{m\ge1}\frac1{(2m+1)(m+1)}=2\log2-1<1$. So $(1+\beta^d)A_d-\kappa\ge(A_d-1)\beta^d-(dA_d+1)\beta$. This is positive for small
+$\beta$, because $d<1$, and because $A_d>1$, as the first term of the first series in \eqref{eq:Ad} shows.
+\end{proof}
+
+\begin{proposition}\label{prop:slow}
+Let $\beta$ and $\kappa$ be as in Lemma~\textup{\ref{lem:kappa}} with $\kappa<(1+\beta^d)A_d$, and let $\rho=-\kappa/(4A_d)$. Let $E'$ be the
+union of $M_\rho$ and of a translate of $P_{1/4}$ that lies to the right of $M_\rho$ at distance $1$. Then $E'$ has Minkowski
+dimension $d$ and $N(E',\eps)\,\eps^d\to A_d+\kappa$, but $E'$ is not Minkowski measurable.
+\end{proposition}
+
+\begin{proof}
+We have $\kappa<2A_d$, so $|\rho|<\frac12$. For $\eps\le1$ points in different parts of $E'$ have distance at least $\eps$. So the
+packing functions of the two parts add up, and $N(E',\eps)\,\eps^d$ is equal to
+$A_d(1-\kappa\,\sigma(\eps)/(4A_d))+\kappa(1+\frac14\sigma(\eps))+o(1)=A_d+\kappa+o(1)$. A gap $\beta b_i$ is at least $x$ if and only
+if $b_i\ge x/\beta$. So \eqref{eq:count} and \eqref{eq:sigma} show that the two parts contribute $1-\kappa\,\sigma(x)/(4A_d)+o(1)$ and
+$(1+\beta^d)(1+\frac14\sigma(x))+o(1)$ to $J(x)x^d$, where $J(x)$ is the number of gaps of $E'$ of length at least $x$. Hence
+\[
+  J(x)\,x^d=2+\beta^d+\frac14\Bigl(1+\beta^d-\frac\kappa{A_d}\Bigr)\sigma(x)+o(1).
+\]
+The factor of $\sigma(x)$ is positive and less than $\frac12$. So $J(x)x^d$ stays between two positive constants for small $x$, but
+it does not converge. Now the claim follows from Proposition~\ref{prop:gaps}. With $E$ from Proposition~\ref{prop:riffle} this
+completes the proof of Theorem~\ref{thm:all}.
+\end{proof}
+
+\section{Monotone sets}\label{sec:monotone}
+
+\subsection{The role of the zeros}
+
+Let $w_k=k^{d-1}/(k+1)$. Then $\sum_kw_k=A_d=f(d)$, and $\sum_kw_kk^{i\omega}=f(d+i\omega)$ for all real $\omega$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:monotone}\textup{(a)}]
+A monotone set that is Minkowski measurable has a packing constant by \eqref{eq:Ad}. Now let $d\notin D$, and let $A$ be a
+monotone set of Minkowski dimension $d$ with the packing constant $c$. We put $p(t)=e^{-dt}J(e^{-t})$ for $t\in\RR$. This is
+the function $J(x)x^d$ for $x=e^{-t}$. It is bounded, because $J(x)=0$ for $x>l_1$. Since
+$e^{-dt}J(e^{-t}/k)=k^dp(t+\log k)$, Proposition~\ref{prop:formula} says that
+\begin{equation}\label{eq:conv}
+  \sum_{k=1}^\infty w_k\,p(t+\log k)\to c\qquad(t\to\infty).
+\end{equation}
+Let $g(t)=e^{-t^2}$ and $H(t)=\sum_kw_k\,g(t+\log k)$. The function $H$ is integrable, and its Fourier transform at $\omega$ is
+$f(d+i\omega)$ times the Fourier transform of $g$. So it has no zero on the real line. The convolution $p*H$ is the convolution of
+the left side of \eqref{eq:conv} with $g$. Therefore $(p*H)(t)\to c\int g=\frac c{A_d}\int H$ for $t\to\infty$.
+
+Let $\mathcal Q$ be the set of all $Q\in L^1(\RR)$ with $(p*Q)(t)\to\frac c{A_d}\int Q$ for $t\to\infty$. It is a linear subspace of
+$L^1(\RR)$, with $Q$ it contains all translates of $Q$, and it is closed because $p$ is bounded. By a theorem of Wiener
+\cite[Theorem 9.4]{Ru} a closed translation invariant subspace of $L^1(\RR)$ is the whole space if the Fourier transforms of
+its elements have no common zero. Since $H\in\mathcal Q$, it follows that $\mathcal Q=L^1(\RR)$.
+
+We apply this to the indicator function $Q$ of an interval $[0,h]$ and get $\int_{t-h}^tp(v)\,dv\to ch/A_d$ for $t\to\infty$. Since
+$J$ does not increase, $e^{dv}p(v)=J(e^{-v})$ does not decrease when $v$ grows. So $e^{-dh}p(t-h)\le p(v)\le e^{dh}p(t)$ for
+$t-h\le v\le t$. Therefore the lower limit of $p(t)$ for $t\to\infty$ is at least $e^{-dh}c/A_d$, and the upper limit is at most
+$e^{dh}c/A_d$. This holds for every $h>0$. So $p(t)\to c/A_d$, that is, $J(x)x^d\to c/A_d$ for $x\to0$, and $A$ is Minkowski
+measurable by Proposition~\ref{prop:gaps}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:monotone}\textup{(b)}]
+Let $f(d+i\omega)=0$ with real $\omega$. Then $\omega\ne0$, because $f(d)=A_d>0$. Choose $0<b<d/(d+|\omega|)$, and let
+$F(x)=x^{-d}(1+b\cos(\omega\log x))$ for $x>0$. Then
+$F'(x)=-x^{-d-1}\bigl(d+bd\cos(\omega\log x)+b\omega\sin(\omega\log x)\bigr)<0$, so $F$ decreases strictly from $\infty$ to $0$.
+Let $l_j$ be the number with $F(l_j)=j$, and let $A$ be the monotone set with the
+gaps $l_1,l_2,l_3,\dots$. Then $J(x)$ is the integer part of $F(x)$, and $J(x)\,x^d=1+b\cos(\omega\log x)+o(1)$ for $x\to0$. So $A$ has
+Minkowski dimension $d$ and is not Minkowski measurable, by Proposition~\ref{prop:gaps}. But \eqref{eq:formula} gives
+\[
+  N(A,\eps)\,\eps^d=\sum_{k=1}^\infty w_k\Bigl(1+b\cos\Bigl(\omega\log\frac\eps k\Bigr)\Bigr)+o(1)
+  =A_d+b\,\re\bigl(\eps^{-i\omega}f(d+i\omega)\bigr)+o(1)=A_d+o(1).
+\]
+So $A$ has the packing constant $A_d$.
+\end{proof}
+
+\begin{remark}\label{rem:LM}
+The function $F$ is taken from Lapidus and Maier \cite{LM}. They studied fractal strings, that is, open sets on the line whose
+components have the lengths $l_1\ge l_2\ge\cdots$. In suitable units the number of frequencies of such a string up to $1/x$ is
+$\sum_{k\ge1}J(kx)$. By \cite{LP} this is $\frac1x\sum_jl_j+\zeta(d)L^dx^{-d}+o(x^{-d})$ if $l_jj^{1/d}\to L>0$. Lapidus and Maier
+proved, up to a condition on the size of the error term, that the converse is true for a given $d$ if and only if the zeta
+function has no zero with real part $d$.
+\end{remark}
+
+\subsection{The zeros of $f$}
+
+The series for $f$ converges locally uniformly in the half plane $\re z<1$, so $f$ is analytic there, and $f(d)=A_d>0$. Hence $f$ has
+only countably many zeros, and $D$ is countable. The following proposition contains the rest of Theorem~\ref{thm:monotone}(c).
+
+\begin{proposition}\label{prop:zeros}
+The function $f$ has no zeros with $0\le\re z\le\frac1{10}$, but it has zeros with real part in $(0,1)$.
+\end{proposition}
+
+\begin{proof}
+Let $z=d+i\omega$ with $0\le d\le\frac1{10}$, and let $\alpha=\omega\log2$. The terms of $f(z)$ for $n=1$, $2$ and $4$ together have the
+real part
+\[
+  \frac12+\frac{2^d}6\cos\alpha+\frac{4^d}{20}\cos2\alpha=\frac12-\frac{4^d}{20}+\frac{4^d}{10}\cos^2\alpha+\frac{2^d}6\cos\alpha
+  \ge\frac12-\frac{4^d}{20}-\frac5{72},
+\]
+because $ax^2+bx\ge-b^2/(4a)$ for $a>0$. The other terms belong to $n=3$ and to $n\ge5$. The $n$th term has the absolute value
+$n^d/(n(n+1))=n^d\int_n^{n+1}x^{-2}dx\le\int_n^{n+1}x^{d-2}dx$. So the absolute values of these terms add up to at most
+$\frac{3^d}{12}+\int_5^\infty x^{d-2}dx=\frac{3^d}{12}+\frac{5^{d-1}}{1-d}$. Therefore
+\[
+  \re f(z)\ge\frac{31}{72}-\frac{4^d}{20}-\frac{3^d}{12}-\frac{5^{d-1}}{1-d}.
+\]
+The right side decreases when $d$ grows, and for $d=\frac1{10}$ it is $0.0190\dots$. So $f(z)\ne0$.
+
+To find zeros, let $\lambda(n)=1$ if the number of prime factors of $n$, counted with multiplicity, is even, and $\lambda(n)=-1$
+if it is odd. This is Liouville's function. We have $\lambda(mn)=\lambda(m)\lambda(n)$, and
+$\sum_n\lambda(n)n^{-s}=\prod_p(1+p^{-s})^{-1}=\zeta(2s)/\zeta(s)$ for $s>1$. For $\re z<1$ let
+$u(z)=\sum_n\lambda(n)\,n^{z-1}/(n+1)$. We show that $u$ has a zero in $(0,1)$. First,
+$u(0)=\frac12+\sum_{n\ge2}\frac{\lambda(n)}{n(n+1)}>0$, because $\sum_{n\ge2}\frac1{n(n+1)}=\frac12$ and $\lambda(4)=1$. For
+$0<x<1$ we have
+\[
+  u(x)+u(x-1)=\sum_{n=1}^\infty\lambda(n)\,\frac{n^{x-1}+n^{x-2}}{n+1}=\sum_{n=1}^\infty\lambda(n)\,n^{x-2}=\frac{\zeta(4-2x)}{\zeta(2-x)} .
+\]
+For $x\to1$ the right side tends to $0$, because $\zeta(2-x)\to\infty$. So $u(x)\to-u(0)<0$. By continuity there is a number
+$x_0\in(0,1)$ with $u(x_0)=0$.
+
+The logarithms of the primes are linearly independent over the rational numbers. So by Kronecker's theorem
+\cite[Theorem 444]{HW} there are real numbers $\omega_1,\omega_2,\dots$ with $\omega_m\to\infty$ such that $p^{i\omega_m}\to-1$ for every
+prime $p$. Hence $n^{i\omega_m}\to\lambda(n)$ for every $n\ge1$. The terms $n^{i\omega_m}n^{z-1}/(n+1)$ of the series for
+$f(z+i\omega_m)$ have absolute values of at most $n^{\re z-2}$. So for $m\to\infty$ the functions $f(z+i\omega_m)$ converge to $u(z)$,
+uniformly on compact subsets of the half plane $\re z<1$. Since $u$ is not the zero function, Hurwitz's theorem
+\cite[p.~178]{Ah} says that for all large $m$ the function $f(z+i\omega_m)$ has a zero $z_m$, and that these can be chosen with
+$z_m\to x_0$. Then $z_m+i\omega_m$ is a zero of $f$, and its real part tends to $x_0\in(0,1)$.
+\end{proof}
+
+Numerically, $u(0)=0.2627\dots$ and $x_0=0.7248\dots$. With a computer one finds, for example, the zero
+$0.93769\dots+7563.58823\dots i$ of $f$.
+
+\section{Partitions of the lengths}\label{sec:partition}
+
+In this section $\Lambda$ is a sequence $l_1\ge l_2\ge\cdots$ of positive numbers with a finite sum, $J(x)$ is the number of
+all $j$ with $l_j\ge x$, and $U(x)=\sum_j\min(l_j,x)=\int_0^xJ(y)\,dy$. If the sum of the $l_j$ over a set of indices is at
+least $\eps$, then the sum of $\min(l_j,\eps)$ over this set is at least $\eps$ too. So for all $\eps>0$ we have
+\begin{equation}\label{eq:upper}
+  N(\Lambda,\eps)\le\frac{U(\eps)}\eps .
+\end{equation}
+
+\subsection{From the lengths to the partitions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partition}, first half]
+Let $l_jj^{1/d}\to L>0$. We show that $N(\Lambda,\eps)\,\eps^d\to L^d/(1-d)$. As in Section~\ref{sec:gaps} we have
+$J(x)x^d\to L^d$ and $x^{d-1}U(x)\to L^d/(1-d)$ for $x\to0$. So \eqref{eq:upper} gives the upper bound.
+
+For the lower bound we write $u_j=l_j/\eps$ and look for disjoint sets of indices over which the sum of the $u_j$ is at least $1$.
+The indices that are not used can be added to one of these sets at the end. Every $j$ with $u_j\ge1$ forms a set of its own.
+These are $J(\eps)=(L^d+o(1))\,\eps^{-d}$ sets. The other lengths have a decreasing density, and we show that they can be divided
+into sets almost without waste. One could derive this from the perfect packing theorem \cite[Theorem 1]{CCG}. The following
+way is more direct.
+
+Fix integers $k,q\ge1$, and let $K=2^kq$. For $1\le i<K$ let cell $i$ be the set of all $j$ with
+$\frac iK\le u_j<\frac{i+1}K$. It has $(\varphi_i+o(1))\,\eps^{-d}$ elements, where
+$\varphi_i=L^d((\frac iK)^{-d}-(\frac{i+1}K)^{-d})$, and $\varphi_1>\varphi_2>\dots>\varphi_{K-1}>0$ because $x^{-d}$ is a convex
+function. For $1\le i<\frac K2$ we pair indices in cell $K-i$ with indices in cell $i$ until one of the two cells is used up, and
+we pair the indices in cell $\frac K2$ with each other. The sum of the two numbers $u_j$ is at least $\frac{K-i}K+\frac iK=1$, so
+every pair forms a set. Since $\varphi_{K-i}<\varphi_i$, after this step only $o(\eps^{-d})$ indices are left in the cells
+$i\ge\frac K2$, and $(\varphi_i-\varphi_{K-i}+o(1))\,\eps^{-d}$ indices are left in every cell $i<\frac K2$. The numbers
+$\varphi_i-\varphi_{K-i}$ with $1\le i<\frac K2$ are positive and again decrease in $i$. So we can do the same with $\frac K2$ in
+place of $K$. Now the sum in every pair is at least $\frac12$, and two pairs form a set. We go on in this way. In step
+$\tau=0,1,\dots,k-1$ we pair the remaining indices of the cells $i$ and $2^{-\tau}K-i$, every pair has a sum of at least
+$2^{-\tau}$, and $2^\tau$ pairs form a set. After $k$ steps only $o(\eps^{-d})$ indices are left in the cells $i\ge2^{-k}K=q$.
+
+If we replace every $u_j$ by the lower end $\frac iK$ of its cell, then the sum over each of these sets is exactly $1$. So the
+number of these sets is the sum of the lower ends over all indices in them. Since almost all indices in the cells $i\ge q$ are
+used, this is at least
+\[
+  \Bigl(\sum_{i=q}^{K-1}\frac iK\,\varphi_i+o(1)\Bigr)\eps^{-d},\qquad\text{and}\quad
+  \sum_{i=q}^{K-1}\frac iK\,\varphi_i\ge\int_{2^{-k}}^1\Bigl(x-\frac1K\Bigr)dL^dx^{-d-1}\,dx,
+\]
+because $\varphi_i$ is the integral of $dL^dx^{-d-1}$ from $\frac iK$ to $\frac{i+1}K$. If first $q\to\infty$ and then $k\to\infty$,
+the integral tends to $\int_0^1dL^dx^{-d}\,dx=dL^d/(1-d)$. Together with the sets of one element we see that the lower limit of
+$N(\Lambda,\eps)\,\eps^d$ is at least $L^d+dL^d/(1-d)=L^d/(1-d)$.
+\end{proof}
+
+\begin{remark}\label{rem:order}
+If $A$ is a compact set of measure $0$ with the gap lengths $l_1,l_2,\dots$, then $N(A,\eps)-1\le N(\Lambda,\eps)$, because the gaps
+between neighboring points of a set of points with distances at least $\eps$ form disjoint sets with sums of at least $\eps$. So
+if $l_jj^{1/d}\to L$, then the upper limit of $N(A,\eps)\,\eps^d$ is at most $L^d/(1-d)$. This is the general bound in
+\cite[Corollaries 10 and 27]{AD}. It is attained for a suitable order of the gaps. Take numbers $\eps_1>\eps_2>\cdots$ that tend to
+$0$ fast enough, and arrange the gaps in finite blocks such that the sets of a partition for $\eps_n$ as above are runs in
+block $n$, except for those sets that contain gaps of earlier blocks.
+
+This explains why Conjecture~\ref{conj:main} can be false while Conjecture~\ref{conj:partition} is true: a partition can be chosen
+anew for every $\eps$, but a set has the same order of the gaps for all $\eps$.
+\end{remark}
+
+\subsection{The idea of the second half}
+
+From now on we suppose that $N(\Lambda,\eps)\,\eps^d$ converges to a number $c$ with $0<c<\infty$. We write $N(\eps)$ for
+$N(\Lambda,\eps)$ and $R(x)$ for $x^{d-1}U(x)$, and we show that $R(x)\to c$ for $x\to0$. The rest follows from the proof of
+Proposition~\ref{prop:gaps}.
+
+By \eqref{eq:upper} the number $R(\eps)$ is what we would get for $N(\eps)\,\eps^d$ if the lengths could be divided into sets without
+any waste. So it cannot be much smaller than $c$. Suppose that it is much larger than $c$ for arbitrarily small $\eps$, and take an
+$\eps$ for which it is almost as large as possible. Then every partition for this $\eps$ wastes a lot. The duality theorem of linear
+programming gives a reason for this. It is a weight function $w$ such that every set of lengths with a sum of at least $\eps$ has a
+total weight of at least $1$, while the total weight of all lengths is not much larger than $N(\eps)$. (Weight functions are a
+standard tool for bin packing problems. Our problem is an infinite version of the bin covering problem \cite{AJKL}.) The function $w$
+is subadditive, and it is not close to the linear function $x$. We look at the point $t$ where $w(t)/t$ is least. It turns out that
+$w$ is at least the sum of a weight function for the smaller scale $(1-t)\eps$, where we know the number of sets by hypothesis, and
+of a function that is convex on $[0,1]$ and has a large total because $R(\eps)$ is almost as large as possible. Together this is
+more than the total weight of all lengths can be.
+
+\subsection{Weight functions}
+
+Every $j$ with $l_j\ge x$ forms a set of its own, so $J(x)\le N(x)$. Hence there is a constant $b$ such that for all small $x$
+\begin{equation}\label{eq:bounds}
+  J(x)\le b\,x^{-d}\qquad\text{and}\qquad U(x)\le B\,x^{1-d}\quad\text{with}\quad B=\frac b{1-d}.
+\end{equation}
+Let $T(x)$ be the sum of all $l_j$ with $l_j<x$, and let $0<r<1$. Since $U(rx)\le rx\,J(x)+T(x)$, we get from \eqref{eq:upper} and
+\eqref{eq:bounds} that $T(x)\ge rx\,N(rx)-rx\,J(x)\ge((c+o(1))\,r^{1-d}-br)\,x^{1-d}$ for $x\to0$. For a small fixed $r$ the number
+$cr^{1-d}-br$ is positive. So there is a constant $a>0$ with $T(x)\ge a\,x^{1-d}$ for all small $x$.
+
+Let $\mathcal W$ be the set of all continuous functions $w$ from $[0,\infty)$ to $[0,1]$ that do not decrease and satisfy $w(0)=0$,
+$w(x)=1$ for $x\ge1$, and $w(x+y)\le w(x)+w(y)$ for all $x,y\ge0$.
+
+\begin{lemma}\label{lem:weights}
+If $w\in\mathcal W$, $0<r\le1$ and $\eps>0$, then $\sum_j\min(w(l_j/\eps),w(r))\ge w(r)\,N(r\eps)$.
+\end{lemma}
+
+\begin{proof}
+Take $N(r\eps)$ disjoint sets of indices over which the sum of the $l_j$ is at least $r\eps$. We show that each of them contributes
+at least $w(r)$ to the left side. This is clear if $w(l_j/\eps)\ge w(r)$ for some $j$ in the set. Otherwise the set contributes the
+sum of its numbers $w(l_j/\eps)$. Since $w$ is subadditive and continuous, this is at least the value of $w$ at the sum of the
+numbers $l_j/\eps$, and this sum is at least $r$.
+\end{proof}
+
+For $r=1$ we get $N(\eps)\le\sum_jw(l_j/\eps)$ for every $w\in\mathcal W$. Some of these bounds are almost sharp.
+
+\begin{lemma}\label{lem:duality}
+For every $\eta>0$ and all sufficiently small $\eps$ there is a $w\in\mathcal W$ with
+$\sum_jw(l_j/\eps)\le N(\eps)+\eta\,\eps^{-d}$.
+\end{lemma}
+
+\begin{proof}
+Let $K\ge2$ be an integer, $\gamma=1-\frac1K$, $u_j=l_j/(\gamma\eps)$ and $X=(\gamma\eps)^{-d}$. We call $j$ large if $u_j\ge1$ and
+small if $u_j<\frac1K$. All other $j$ have a type $i$ with $K\le i<K^2$, which means that $\frac i{K^2}\le u_j<\frac{i+1}{K^2}$. Let
+$n_i$ be the number of all $j$ of type $i$, and let $Y=T(\gamma\eps/K)/(\gamma\eps)$. This is the sum of the $u_j$ over all small $j$,
+and $Y\ge aK^{d-1}X$ for small $\eps$.
+
+A pattern is a vector $\alpha=(\alpha_i)$ of integers $\alpha_i\ge0$, and its size is $|\alpha|=\sum_i\alpha_i\frac i{K^2}$. Let
+$\mathcal P$ be the set of all patterns that have a size less than $1$, or have a size of at least $1$ but get a size less than
+$1$ whenever a positive $\alpha_i$ is lowered by $1$. They satisfy $\sum_i\alpha_i\le K$. So $\mathcal P$ is finite, and the number
+$|\mathcal P|$ of its elements depends only on $K$. Let $y^+=\max(y,0)$, and let $V$ be the maximum of
+$\sum_{\alpha\in\mathcal P}x_\alpha$ over all real $x_\alpha\ge0$ with
+\begin{equation}\label{eq:lp}
+  \sum_{\alpha\in\mathcal P}\alpha_ix_\alpha\le n_i\quad\text{for all $i$}\qquad\text{and}\qquad
+  \sum_{\alpha\in\mathcal P}(1-|\alpha|)^+x_\alpha\le Y.
+\end{equation}
+Here $x_\alpha$ stands for the number of sets with $\alpha_i$ indices of type $i$ for every $i$ that are filled up with small
+indices. Since $|\alpha|+(1-|\alpha|)^+\ge1$, the sum of the $x_\alpha$ is at most
+$\sum_in_i\frac i{K^2}+Y\le\sum_j\min(u_j,1)=U(\gamma\eps)/(\gamma\eps)\le BX$. So the maximum exists, and $V\le BX$.
+
+\emph{First claim.} Let $\rho=B/(aK^d)$, and let $K$ be so large that $\rho<1$. Then
+$N(\gamma\eps)\ge J(\gamma\eps)+(1-\rho)V-|\mathcal P|$. To see this, take $x_\alpha$ with the sum $V$. For every $\alpha$ form
+$\lfloor(1-\rho)x_\alpha\rfloor$ groups with $\alpha_i$ indices of type $i$ for every $i$. By \eqref{eq:lp} no index has to be used
+twice. The sum of the $u_j$ over such a group is at least $|\alpha|$. If $|\alpha|<1$, add unused small indices, one after the other,
+until the sum is at least $1$. The small indices in the group then have a sum of less than $1-|\alpha|+\frac1K$. By \eqref{eq:lp} these
+bounds add up to at most $(1-\rho)Y+\frac VK\le(1-\rho)Y+\frac{BX}K\le Y$ over all groups, because $\rho Y\ge\frac{BX}K$. So when a
+group is filled up, the unused small indices still have a sum of at least $1-|\alpha|+\frac1K$, and finitely many of them are enough.
+We get at least $(1-\rho)V-|\mathcal P|$ sets, and every large index is one more set.
+
+\emph{Second claim.} There is a $w\in\mathcal W$ with $\sum_jw(\gamma u_j)\le J(\gamma\eps)+V$. By the duality theorem of linear
+programming \cite[Corollary 7.1g]{Sc} there are numbers $z_i\ge0$ and $C\ge0$ with $\sum_in_iz_i+CY=V$ and
+\begin{equation}\label{eq:dual}
+  \sum_i\alpha_iz_i+C(1-|\alpha|)^+\ge1\qquad\text{for all $\alpha\in\mathcal P$.}
+\end{equation}
+For $x\ge0$ let $v(x)$ be the infimum of $\sum_i\alpha_iz_i+Cy$ over all patterns $\alpha$ and all real $y\ge0$ with
+$|\alpha|+y\ge x$. Then $v(0)=0$, $v$ does not decrease, $v(x)\le Cx$, and $v(x+x')\le v(x)+v(x')$, because we can add the patterns and
+the numbers $y$. So $v$ is continuous. We also have $v(1)\ge1$. Indeed, let $|\alpha|+y\ge1$. If $|\alpha|<1$, then
+$\sum_i\alpha_iz_i+Cy\ge1$ by \eqref{eq:dual}. If $|\alpha|\ge1$, then we lower the numbers $\alpha_i$ one by one as long as the size
+remains at least $1$. We end with a pattern in $\mathcal P$, and \eqref{eq:dual} gives $\sum_i\alpha_iz_i\ge1$ for it and hence also
+for $\alpha$. Therefore $w(x)=\min(v(x),1)$ defines a function in $\mathcal W$. If $j$ has type $i$, then
+$u_j-\frac i{K^2}<\frac1{K^2}\le\frac{u_j}K$, and so $\gamma u_j<\frac i{K^2}$ and $w(\gamma u_j)\le z_i$. If $j$ is small, then
+$w(\gamma u_j)\le Cu_j$, and if $j$ is large, then $w(\gamma u_j)\le1$. The sum of these bounds is $V+J(\gamma\eps)$.
+
+Since $\gamma u_j=l_j/\eps$, the two claims show that $\sum_jw(l_j/\eps)$ is at most
+$N(\gamma\eps)+\rho V+|\mathcal P|\le N(\gamma\eps)+\rho B(\gamma\eps)^{-d}+|\mathcal P|$. For fixed $K$ and $\eps\to0$ this is
+$N(\eps)+(c(\gamma^{-d}-1)+\rho B\gamma^{-d}+o(1))\,\eps^{-d}$. For $K\to\infty$ we have $\gamma\to1$ and $\rho\to0$. So we can first
+choose $K$ large enough and then take all sufficiently small $\eps$.
+\end{proof}
+
+\begin{lemma}\label{lem:slope}
+Let $w\in\mathcal W$, and let $\mu$ be the infimum of $w(x)/x$ for $0<x\le1$. Then $\frac12\le\mu\le1$, and $w(x)\ge\mu\min(x,1)$ for all
+$x\ge0$. If $\mu<1$, then there is a number $t\in(0,1)$ with $w(t)=\mu t$. For $s=\frac1\mu-t$ we then have $1-t<s<1$ and
+$w(1-t)\ge1-\mu t>0$, and for all $x\ge0$
+\begin{equation}\label{eq:slope}
+  w(x)\ge(1-\mu t)\,\frac{\min(w(x),w(1-t))}{w(1-t)}+\mu\,(\min(x,1)-s)^++(1-\mu)\,\chi(x),
+\end{equation}
+where $\chi(x)=1$ for $x\ge1$ and $\chi(x)=0$ for $x<1$.
+\end{lemma}
+
+\begin{proof}
+Let $0<x\le1$, and let $n$ be the least integer with $nx\ge1$. Then $nx<1+x$ and $1=w(nx)\le n\,w(x)$, and so
+$w(x)/x\ge1/(nx)>1/(1+x)$. Hence $\frac12\le\mu\le w(1)=1$, and $w(x)\ge\mu\min(x,1)$ is clear. Now let $\mu<1$. For all sufficiently
+small $x$ the quotient $w(x)/x$ is greater than $\frac{1+\mu}2$. So it attains its infimum at some $t\in(0,1]$, and $t<1$ because
+$w(1)>\mu$. Since $\mu=w(t)/t>1/(1+t)$, we have $s<1$. Moreover $s-(1-t)=\frac1\mu-1>0$ and $w(1-t)\ge w(1)-w(t)=1-\mu t$. Note
+that $\mu s=1-\mu t$.
+
+If $x<1-t$, then $x<s$. So the last two terms in \eqref{eq:slope} are $0$, and the first one is at most $w(x)$ because
+$w(1-t)\ge1-\mu t$. If $1-t\le x<1$, then the first term is $\mu s$ and the last one is $0$. Since $w(x)\ge w(1-t)\ge\mu s$ and
+$w(x)\ge\mu x$, we have $w(x)\ge\max(\mu s,\mu x)=\mu s+\mu(x-s)^+$. If $x\ge1$, then the right side is
+$\mu s+\mu(1-s)+(1-\mu)=1=w(x)$.
+\end{proof}
+
+\begin{lemma}\label{lem:delta}
+Let $0<\mu<1$, $0<t<1$ and $s=\frac1\mu-t\le1$, and let $\delta=\mu(1-s^{1-d})+(1-\mu)(1-d)$. Then
+$(1-\mu)(1-d)\le\delta\le1$ and $(1-\mu t)(1-t)^{-d}\ge1-\delta$.
+\end{lemma}
+
+\begin{proof}
+We have $s-(1-t)=\frac1\mu-1>0$, so $0<1-t<s\le1$. This gives the bounds for $\delta$. Since $1-\mu t=\mu s$, we have
+$1-\delta=\mu s^{1-d}+d(1-\mu)=(1-\mu t)s^{-d}+d(1-\mu)$. By the mean value theorem $(1-t)^{-d}-s^{-d}$ is at least
+$d\,s^{-d-1}(s-(1-t))=d\,s^{-d-1}(1-\mu)/\mu$. If we multiply this by $1-\mu t=\mu s$, we get $d\,s^{-d}(1-\mu)\ge d(1-\mu)$.
+\end{proof}
+
+\subsection{From the partitions to the lengths}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partition}, second half]
+Let $c^*$ be the upper limit of $R(x)$ for $x\to0$. By \eqref{eq:upper} and \eqref{eq:bounds} we have $c\le c^*\le B$. We show that
+$c^*=c$.
+
+\emph{Choice of the scales.} Let $R(x_n)\to c^*$ for a sequence $x_n\to0$, and let $0<r<1$. Since $J$ does not increase, we have
+$(1-r)x\,J(rx)\ge U(x)-U(rx)$, and hence $(1-r)\,x^dJ(rx)\ge R(x)-r^{1-d}R(rx)$. So the lower limit of $(rx_n)^dJ(rx_n)$ is at least
+$c^*r^d(1-r^{1-d})/(1-r)$. Since $U$ is concave and tends to $0$ at $0$, we have $U(rx)\ge r\,U(x)$ and $R(rx)\ge r^dR(x)$. So the
+lower limit of $R(rx_n)$ is at least $r^dc^*$. For $r\to1$ the two bounds tend to $(1-d)c^*$ and to $c^*$. If we let $r$ tend to $1$
+slowly enough along the sequence, we get numbers $\eps_k\to0$ with
+\begin{equation}\label{eq:scales}
+  R(\eps_k)\to c^*\qquad\text{and}\qquad\liminf_{k\to\infty}\eps_k^dJ(\eps_k)\ge(1-d)\,c^*.
+\end{equation}
+
+\emph{Two estimates.} By Lemma~\ref{lem:duality} there are $w_k\in\mathcal W$ with $\sum_jw_k(l_j/\eps_k)\le(c+o(1))\,\eps_k^{-d}$ for
+$k\to\infty$. Let $\mu$, $t$, $s$ and $\delta$ be the numbers of Lemmas~\ref{lem:slope} and~\ref{lem:delta} for $w_k$. They depend on
+$k$, but the estimates $o(1)$ below do not depend on their values. By Lemma~\ref{lem:slope} the sum of the $w_k(l_j/\eps_k)$ is at
+least $\mu\sum_j\min(l_j/\eps_k,1)=\mu\,U(\eps_k)/\eps_k$. So $\mu R(\eps_k)\le c+o(1)$, and this gives the first estimate
+$c^*-c\le(1-\mu)\,c^*+o(1)$. The second one is
+\begin{equation}\label{eq:two}
+  (1-\mu)(c^*-c)\le o(1).
+\end{equation}
+For those $k$ with $\mu=1$ this is trivial. For the other $k$ we take the sum of \eqref{eq:slope} over all $x=l_j/\eps_k$. By
+Lemma~\ref{lem:weights} with $r=1-t$ the first terms add up to at least $(1-\mu t)N((1-t)\eps_k)$. In the second terms we have
+$(\min(x,1)-s)^+=\min(x,1)-\min(x,s)$, because $s<1$. So we get
+\[
+  c+o(1)\ge(1-\mu t)\,\eps_k^dN((1-t)\eps_k)+\mu\,\eps_k^{d-1}\bigl(U(\eps_k)-U(s\eps_k)\bigr)+(1-\mu)\,\eps_k^dJ(\eps_k).
+\]
+Let $c_k$ be the infimum of $x^dN(x)$ and $c_k^*$ the supremum of $R(x)$ over all $x$ with $0<x\le\eps_k$. Then $c_k\to c$ and
+$c_k^*\to c^*$. Whatever the values of $t$ and $s$ in $(0,1)$ are, we have $\eps_k^dN((1-t)\eps_k)\ge c_k(1-t)^{-d}$ and
+\[
+  \eps_k^{d-1}\bigl(U(\eps_k)-U(s\eps_k)\bigr)=R(\eps_k)-s^{1-d}R(s\eps_k)\ge R(\eps_k)-s^{1-d}c_k^*\ge(1-s^{1-d})\,c^*-o(1).
+\]
+With \eqref{eq:scales} and Lemma~\ref{lem:delta} it follows that
+\[
+  c+o(1)\ge c_k(1-\mu t)(1-t)^{-d}+\delta c^*-o(1)\ge c_k(1-\delta)+\delta c^*-o(1)=c+\delta(c^*-c)-o(1).
+\]
+So $\delta(c^*-c)\le o(1)$, and $\delta\ge(1-\mu)(1-d)$ gives \eqref{eq:two}.
+
+\emph{Conclusion.} We multiply the first estimate by $c^*-c\ge0$ and use \eqref{eq:two}. This gives $(c^*-c)^2\le o(1)$. The left
+side does not depend on $k$, and so $c^*=c$. The lower limit of $R(x)$ is at least $c$ by \eqref{eq:upper}. So $R(x)\to c$ for $x\to0$,
+and by the proof of Proposition~\ref{prop:gaps} we get $J(x)x^d\to(1-d)c$ for $x\to0$ and $l_jj^{1/d}\to L$ with $L^d=(1-d)c$.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages, and run for less
+than a minute each. The program \file{verify.py} uses whole numbers and fractions only. It builds ten generations of $A$ and
+$A'$, finds packing numbers from the definition, and confirms $N(A,\eps)=1+\lfloor\eps^{-1/3}\rfloor$ for all $\eps$ from $1$ down to
+$8^{-9}$ and $N(A',\eps)=1+j$ slightly above $c_{j+1}$ and slightly below $c_j$ for all $j\le511$. It also checks the values of
+$l_jj^3$ for $A$ up to $j=7168$, a riffled set for $d=\frac12$, the partition in the first half of the proof of
+Theorem~\ref{thm:partition} for $l_j=j^{-2}$ and $l_j=j^{-3}$, and Lemmas~\ref{lem:weights}, \ref{lem:slope} and~\ref{lem:delta}
+for random weight functions.
+
+The program \file{second\_check.py} shares no code with the first one. It tests Lemma~\ref{lem:tree} on random trees, the volumes of
+the neighborhoods of $A$ and $A'$, the formulas \eqref{eq:formula} and \eqref{eq:kappa}, a partition for $d=\frac23$, and the
+statements on $f$ and $u$. Most of this is done in floating point arithmetic, so it is a test and not a proof.
+
+\section{Questions}\label{sec:questions}
+
+1. Which numbers belong to the set $D$ of Theorem~\ref{thm:monotone}? What is its infimum, and is $D$ dense in some interval?
+
+2. Let $l_jj^{1/d}\to1$. By Remark~\ref{rem:order} the largest possible upper limit of $N(A,\eps)\,\eps^d$ over all orders of the gaps
+is $1/(1-d)$. What is the smallest possible lower limit? It is at least $1$, because $N(A,\eps)\ge1+J(\eps)$.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Ah}
+L. V. Ahlfors, \emph{Complex Analysis}, 3rd ed., McGraw-Hill, New York, 1979.
+
+\bibitem{AD}
+A. Anderson and S. Damelin, On the packing functions of some linear sets of Lebesgue measure zero, \emph{J. Complexity}
+\textbf{92} (2026), 101990. \href{https://doi.org/10.1016/j.jco.2025.101990}{doi:10.1016/j.jco.2025.101990},
+\href{https://arxiv.org/abs/2408.07634v3}{arXiv:2408.07634v3}.
+
+\bibitem{AR}
+A. Anderson and A. Reznikov, Minimal Riesz energy on balanced fractal sets, \emph{J. Math. Anal. Appl.} \textbf{529} (2024),
+127663. \href{https://doi.org/10.1016/j.jmaa.2023.127663}{doi:10.1016/j.jmaa.2023.127663}.
+
+\bibitem{AJKL}
+S. F. Assmann, D. S. Johnson, D. J. Kleitman, and J. Y.-T. Leung, On a dual version of the one-dimensional bin packing
+problem, \emph{J. Algorithms} \textbf{5} (1984), 502-525.
+\href{https://doi.org/10.1016/0196-6774(84)90004-X}{doi:10.1016/0196-6774(84)90004-X}.
+
+\bibitem{CMPS}
+C. Cabrelli, U. Molter, V. Paulauskas, and R. Shonkwiler, Hausdorff measure of $p$-Cantor sets, \emph{Real Anal. Exchange}
+\textbf{30} (2004/05), 413-433. \href{https://doi.org/10.14321/realanalexch.30.2.0413}{doi:10.14321/realanalexch.30.2.0413}.
+
+\bibitem{CCG}
+E. G. Coffman, Jr., C. Courcoubetis, M. R. Garey, D. S. Johnson, P. W. Shor, R. R. Weber, and M. Yannakakis, Perfect packing
+theorems and the average-case behavior of optimal and online bin packing, \emph{SIAM Rev.} \textbf{44} (2002), 95-108.
+\href{https://doi.org/10.1137/S0036144501395423}{doi:10.1137/S0036144501395423}.
+
+\bibitem{DGMRK}
+K. Dettmers, R. Giza, R. Morales, J. A. Rock, and C. Knox, A survey of complex dimensions, measurability, and the
+lattice/nonlattice dichotomy, \emph{Discrete Contin. Dyn. Syst. Ser. S} \textbf{10} (2017), 213-240.
+\href{https://arxiv.org/abs/1510.06467}{arXiv:1510.06467}.
+
+\bibitem{Fa}
+K. J. Falconer, On the Minkowski measurability of fractals, \emph{Proc. Amer. Math. Soc.} \textbf{123} (1995), 1115-1124.
+\href{https://doi.org/10.1090/S0002-9939-1995-1224615-4}{doi:10.1090/S0002-9939-1995-1224615-4}.
+
+\bibitem{Ga}
+D. Gatzouras, Lacunarity of self-similar and stochastically self-similar sets, \emph{Trans. Amer. Math. Soc.} \textbf{352}
+(2000), 1953-1983. \href{https://doi.org/10.1090/S0002-9947-99-02539-8}{doi:10.1090/S0002-9947-99-02539-8}.
+
+\bibitem{HW}
+G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press, Oxford, 2008.
+
+\bibitem{KW}
+S. Kombrink and S. Winter, Lattice self-similar sets on the real line are not Minkowski measurable, \emph{Ergodic Theory Dynam.
+Systems} \textbf{40} (2020), 221-232. \href{https://arxiv.org/abs/1801.08595}{arXiv:1801.08595}.
+
+\bibitem{La}
+S. P. Lalley, The packing and covering functions of some self-similar fractals, \emph{Indiana Univ. Math. J.} \textbf{37}
+(1988), 699-709. \href{https://doi.org/10.1512/iumj.1988.37.37034}{doi:10.1512/iumj.1988.37.37034}.
+
+\bibitem{LM}
+M. L. Lapidus and H. Maier, The Riemann hypothesis and inverse spectral problems for fractal strings, \emph{J. London Math.
+Soc. (2)} \textbf{52} (1995), 15-34. \href{https://doi.org/10.1112/jlms/52.1.15}{doi:10.1112/jlms/52.1.15}.
+
+\bibitem{LP}
+M. L. Lapidus and C. Pomerance, The Riemann zeta-function and the one-dimensional Weyl-Berry conjecture for fractal drums,
+\emph{Proc. London Math. Soc. (3)} \textbf{66} (1993), 41-69.
+\href{https://doi.org/10.1112/plms/s3-66.1.41}{doi:10.1112/plms/s3-66.1.41}.
+
+\bibitem{LRZ}
+M. L. Lapidus, J. A. Rock, and D. \v{Z}ubrini\'c, Box-counting fractal strings, zeta functions, and equivalent forms of
+Minkowski dimension, in: \emph{Fractal Geometry and Dynamical Systems in Pure and Applied Mathematics I}, Contemp. Math. 600,
+Amer. Math. Soc., Providence, RI, 2013, 239-271. \href{https://arxiv.org/abs/1207.6681}{arXiv:1207.6681}.
+
+\bibitem{RW}
+J. Rataj and S. Winter, Characterization of Minkowski measurability in terms of surface area, \emph{J. Math. Anal. Appl.}
+\textbf{400} (2013), 120-132. \href{https://arxiv.org/abs/1111.1825}{arXiv:1111.1825}.
+
+\bibitem{Ru}
+W. Rudin, \emph{Functional Analysis}, 2nd ed., McGraw-Hill, New York, 1991.
+
+\bibitem{Sc}
+A. Schrijver, \emph{Theory of Linear and Integer Programming}, Wiley, Chichester, 1986.
+
+\end{thebibliography}
+
+\end{document}

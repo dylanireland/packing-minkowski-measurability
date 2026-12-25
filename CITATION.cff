@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Packing constants and Minkowski measurability on the line"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Anderson and Damelin conjectured that a compact set on the line has a packing constant if and only if it is
+  Minkowski measurable. This repository has a paper that shows that both directions are false for every dimension
+  between 0 and 1, with two Cantor sets of dimension 1/3 as the simplest examples, and two programs that check finite
+  parts of the statements. The paper also treats sets whose gaps are ordered by length and proves a second
+  conjecture of the same authors. Not peer reviewed. The programs are under the MIT License. The paper and the text are
+  under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - packing constant
+  - Minkowski measurability
+  - Minkowski content
+  - Cantor set
+  - fractal string
